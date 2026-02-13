@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>Family Financial Dashboard</h1>
+    <p class="subtitle">Plan your retirement with confidence</p>
+</div>
+
+<section class="card-grid">
+    <div class="card">
+        <h2>📊 Saved Profiles</h2>
+        {% if users %}
+        <p>Calculate projections for configured users:</p>
+        <div class="user-list">
+            {% for user in users %}
+            <a href="/projections/user/{{ user.name }}" class="user-card">
+                <h3>{{ user.name }}</h3>
+                <div class="user-details">
+                    <p><strong>Age:</strong> {{ user.age }}</p>
+                    <p><strong>Retirement Age:</strong> {{ user.retirement_age }}</p>
+                    <p><strong>401k Balance:</strong> ${{ "{:,.0f}".format(user.current_401k_balance) }}</p>
+                    {% if user.current_ira_balance %}
+                    <p><strong>IRA Balance:</strong> ${{ "{:,.0f}".format(user.current_ira_balance) }}</p>
+                    {% endif %}
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="no-data">No users configured. Add users to data/users.json in the retirement calculator.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>🔧 Custom Projection</h2>
+        <p>Create a projection with your own parameters:</p>
+        <a href="/projections/custom" class="btn btn-primary">Start Custom Projection</a>
+        
+        <div class="feature-list">
+            <h3>Features:</h3>
+            <ul>
+                <li>Customize all parameters</li>
+                <li>3-phase glide path</li>
+                <li>Post-retirement projections</li>
+                <li>Withdrawal modeling with inflation</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="info-section">
+    <h2>How It Works</h2>
+    <div class="steps">
+        <div class="step">
+            <div class="step-number">1</div>
+            <h3>Select a Profile or Create Custom</h3>
+            <p>Choose from saved profiles or build your own scenario</p>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <h3>Configure Parameters</h3>
+            <p>Set retirement age, post-retirement years, and other options</p>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <h3>View Projections</h3>
+            <p>See year-by-year breakdown with balance growth and withdrawals</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

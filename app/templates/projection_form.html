@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="/">Home</a> &raquo; <span>{{ beneficiary }}</span>
+</div>
+
+<div class="form-container">
+    <h1>Projection for {{ beneficiary }}</h1>
+    
+    <div class="user-info-card">
+        <h3>Current Information</h3>
+        <div class="info-grid">
+            <div><strong>Age:</strong> {{ user.age }}</div>
+            <div><strong>Retirement Age:</strong> {{ user.retirement_age }}</div>
+            <div><strong>401k Balance:</strong> ${{ "{:,.0f}".format(user.current_401k_balance) }}</div>
+            {% if user.current_ira_balance %}
+            <div><strong>IRA Balance:</strong> ${{ "{:,.0f}".format(user.current_ira_balance) }}</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <form method="POST" action="/projections/user/{{ beneficiary }}" class="projection-form">
+        <div class="form-group">
+            <label for="post_retirement_years">Post-Retirement Years</label>
+            <input 
+                type="number" 
+                id="post_retirement_years" 
+                name="post_retirement_years" 
+                value="15" 
+                min="0" 
+                max="50"
+                required
+            >
+            <small>Number of years to project after retirement (default: 15)</small>
+        </div>
+
+        <div class="form-group checkbox-group">
+            <label>
+                <input type="checkbox" name="include_ira" value="true" checked>
+                Include IRA Projection
+            </label>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Calculate Projection</button>
+            <a href="/" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

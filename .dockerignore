@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Testing
+.pytest_cache/
+tests/
+
+# Documentation
+*.md
+!README.md
+
+# Development files
+.env.local
+.env.development
+
+# OS
+.DS_Store
+Thumbs.db

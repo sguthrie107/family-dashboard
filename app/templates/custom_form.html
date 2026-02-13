@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="/">Home</a> &raquo; <span>Custom Projection</span>
+</div>
+
+<div class="form-container">
+    <h1>Custom Retirement Projection</h1>
+    <p class="subtitle">Enter your details to see a personalized retirement plan</p>
+
+    <form method="POST" action="/projections/custom" class="projection-form">
+        <fieldset>
+            <legend>Personal Information</legend>
+            
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="age">Current Age</label>
+                    <input type="number" id="age" name="age" min="18" max="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="retirement_age">Retirement Age</label>
+                    <input type="number" id="retirement_age" name="retirement_age" min="50" max="100" value="65" required>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Financial Details</legend>
+            
+            <div class="form-group">
+                <label for="salary">Current Annual Salary</label>
+                <input type="number" id="salary" name="salary" min="0" step="1000" required>
+                <small>Your gross annual salary before taxes</small>
+            </div>
+
+            <div class="form-group">
+                <label for="starting_balance">Current 401k Balance</label>
+                <input type="number" id="starting_balance" name="starting_balance" min="0" step="1000" value="0">
+                <small>Your current 401k account balance</small>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="contribution_pct">Contribution Rate (%)</label>
+                    <input type="number" id="contribution_pct" name="contribution_pct" min="0" max="100" step="0.5" value="15" required>
+                    <small>Your 401k contribution percentage</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="match_pct">Employer Match (%)</label>
+                    <input type="number" id="match_pct" name="match_pct" min="0" max="100" step="0.5" value="5" required>
+                    <small>Employer match percentage</small>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="salary_increase_pct">Annual Salary Increase (%)</label>
+                <input type="number" id="salary_increase_pct" name="salary_increase_pct" min="0" max="20" step="0.1" value="3.0" required>
+                <small>Expected annual salary growth rate</small>
+            </div>
+
+            <div class="form-group">
+                <label for="fund_provider">Fund Provider</label>
+                <select id="fund_provider" name="fund_provider" required>
+                    <option value="Vanguard">Vanguard</option>
+                    <option value="Fidelity">Fidelity</option>
+                </select>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Retirement Parameters</legend>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="post_retirement_years">Post-Retirement Years</label>
+                    <input type="number" id="post_retirement_years" name="post_retirement_years" min="0" max="50" value="15" required>
+                    <small>Years to project after retirement</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="withdrawal_pct">Withdrawal Rate (%)</label>
+                    <input type="number" id="withdrawal_pct" name="withdrawal_pct" min="0" max="100" step="0.5" value="6.0" required>
+                    <small>Annual withdrawal rate in retirement</small>
+                </div>
+            </div>
+        </fieldset>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Calculate Projection</button>
+            <a href="/" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

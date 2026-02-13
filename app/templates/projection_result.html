@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="/">Home</a> &raquo; <span>{{ result.beneficiary }} - Results</span>
+</div>
+
+<div class="results-container">
+    <h1>Projection Results: {{ result.beneficiary }}</h1>
+
+    <div class="summary-cards">
+        <div class="summary-card">
+            <h3>Final Year</h3>
+            <p class="stat">{{ result.summary.final_year }}</p>
+            <small>Age {{ result.summary.final_age }}</small>
+        </div>
+
+        <div class="summary-card">
+            <h3>Final 401k Balance</h3>
+            <p class="stat">${{ "{:,.0f}".format(result.summary.final_401k_balance) }}</p>
+        </div>
+
+        {% if result.summary.final_ira_balance %}
+        <div class="summary-card">
+            <h3>Final IRA Balance</h3>
+            <p class="stat">${{ "{:,.0f}".format(result.summary.final_ira_balance) }}</p>
+        </div>
+        {% endif %}
+
+        <div class="summary-card primary">
+            <h3>Total Balance</h3>
+            <p class="stat">${{ "{:,.0f}".format(result.summary.final_total_balance) }}</p>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <h2>Year-by-Year Projection</h2>
+        <p class="table-info">Showing {{ result.summary.total_rows }} years of projections</p>
+        
+        <div class="table-scroll">
+            <table class="projection-table">
+                <thead>
+                    <tr>
+                        <th>Year</th>
+                        <th>Age</th>
+                        <th>Phase</th>
+                        <th>401k Balance</th>
+                        {% if result.summary.final_ira_balance %}
+                        <th>IRA Balance</th>
+                        {% endif %}
+                        <th>Total Balance</th>
+                        <th>Contributions</th>
+                        <th>Withdrawals</th>
+                        <th>Withdrawals ({{ result.current_year }}$)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in result.projection_data %}
+                    <tr class="{% if row['Phase'] == 'Phase 3' %}retirement-phase{% endif %}">
+                        <td>{{ row['Year'] }}</td>
+                        <td>{{ row['Age'] }}</td>
+                        <td><span class="phase-badge phase-{{ row['Phase'][-1] }}">{{ row['Phase'] }}</span></td>
+                        <td class="currency">${{ "{:,.0f}".format(row['401k Balance']) }}</td>
+                        {% if result.summary.final_ira_balance %}
+                        <td class="currency">${{ "{:,.0f}".format(row.get('IRA Balance', 0)) }}</td>
+                        {% endif %}
+                        <td class="currency total">${{ "{:,.0f}".format(row['Total Balance']) }}</td>
+                        <td class="currency">${{ "{:,.0f}".format(row.get('Total Contributions', 0)) }}</td>
+                        <td class="currency withdrawal">
+                            {% if row.get('Withdrawals', 0) > 0 %}
+                            ${{ "{:,.0f}".format(row['Withdrawals']) }}
+                            {% else %}
+                            -
+                            {% endif %}
+                        </td>
+                        <td class="currency withdrawal-adj">
+                            {% if row.get('Withdrawals(' ~ result.current_year ~ ')', 0) > 0 %}
+                            ${{ "{:,.0f}".format(row['Withdrawals(' ~ result.current_year ~ ')']) }}
+                            {% else %}
+                            -
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a href="/" class="btn btn-primary">Back to Home</a>
+        <button onclick="window.print()" class="btn btn-secondary">Print Results</button>
+    </div>
+</div>
+{% endblock %}
